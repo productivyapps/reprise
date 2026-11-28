@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="index, follow" />
+  <title>Reprise: Gym Workout Tracker</title>
+  <meta name="description" content="Reprise is a gym workout tracker that works out your next weight. Log your sets, and Reprise adds the weight when you hit your reps. For Android and iPhone." />
+  <meta property="og:title" content="Reprise: Gym Workout Tracker" />
+  <meta property="og:description" content="Log your sets. Reprise works out your next weight." />
+  <meta property="og:image" content="https://reprise.fit/images/next-weight.jpg" />
+  <meta property="og:url" content="https://reprise.fit/" />
+  <link rel="icon" type="image/png" href="images/favicon.png" />
+  <link rel="apple-touch-icon" href="images/icon.png" />
+  <style>
+    :root {
+      --navy: #0C2D56;
+      --blue: #007AFF;
+      --ink: #1c2530;
+      --muted: #5b6675;
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --border: #e4e9f0;
+      --soft: #EAF3FF;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.6;
+    }
+    a { color: var(--blue); }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+
+    /* Top bar */
+    .top { display: flex; align-items: center; justify-content: space-between; padding: 20px 0; }
+    .logo { display: flex; align-items: center; gap: 10px; color: var(--navy); font-weight: 800; font-size: 20px; text-decoration: none; }
+    .logo img { width: 36px; height: 36px; border-radius: 9px; }
+    .top nav a { color: var(--navy); text-decoration: none; font-weight: 600; font-size: 15px; margin-left: 20px; }
+
+    /* Hero */
+    .hero {
+      display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 40px; align-items: center;
+      padding: 40px 0 64px;
+    }
+    .eyebrow { display: inline-block; background: var(--soft); color: var(--blue); font-weight: 700; font-size: 13px; letter-spacing: 0.6px; text-transform: uppercase; padding: 6px 12px; border-radius: 999px; }
+    h1 { color: var(--navy); font-size: 52px; line-height: 1.08; margin: 18px 0 16px; letter-spacing: -0.5px; }
+    h1 span { color: var(--blue); }
+    .lede { color: var(--muted); font-size: 19px; max-width: 520px; margin: 0 0 28px; }
+    .stores { display: flex; flex-wrap: wrap; gap: 12px; }
+    .store {
+      display: inline-flex; align-items: center; gap: 12px;
+      background: #000; color: #fff; text-decoration: none;
+      padding: 10px 20px 10px 16px; border-radius: 12px; min-width: 200px;
+      transition: transform 0.12s ease;
+    }
+    .store:hover { transform: translateY(-1px); }
+    .store svg { width: 26px; height: 26px; flex: none; fill: #fff; }
+    .store small { display: block; font-size: 11px; opacity: 0.85; line-height: 1.2; }
+    .store strong { display: block; font-size: 19px; line-height: 1.2; font-weight: 600; }
+    .note { color: var(--muted); font-size: 14px; margin-top: 14px; }
+    .hero-shot img { width: 100%; max-width: 380px; display: block; margin: 0 auto; border-radius: 28px; box-shadow: 0 24px 60px rgba(12, 45, 86, 0.25); }
+
+    /* Features */
+    section { padding: 56px 0; }
+    h2 { color: var(--navy); font-size: 34px; line-height: 1.15; margin: 0 0 12px; text-align: center; }
+    .sub { color: var(--muted); text-align: center; font-size: 17px; max-width: 620px; margin: 0 auto 36px; }
+    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .feature { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px; }
+    .feature .ic { width: 44px; height: 44px; border-radius: 12px; background: var(--soft); display: flex; align-items: center; justify-content: center; margin-bottom: 14px; }
+    .feature .ic svg { width: 22px; height: 22px; stroke: var(--blue); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .feature h3 { color: var(--navy); font-size: 18px; margin: 0 0 6px; }
+    .feature p { color: var(--muted); margin: 0; font-size: 15.5px; }
+
+    /* Screenshots */
+    .shots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .shots img { width: 100%; display: block; border-radius: 20px; box-shadow: 0 12px 30px rgba(12, 45, 86, 0.15); }
+
+    /* CTA */
+    .cta { background: var(--navy); color: #fff; border-radius: 24px; padding: 48px 28px; text-align: center; }
+    .cta h2 { color: #fff; }
+    .cta p { color: #c9d6e8; margin: 0 auto 26px; max-width: 560px; font-size: 17px; }
+    .cta .stores { justify-content: center; }
+    .cta .store { background: #fff; color: #000; }
+    .cta .store svg { fill: #000; }
+
+    footer { padding: 36px 0 48px; text-align: center; color: var(--muted); font-size: 14px; }
+    footer nav a { color: var(--muted); margin: 0 10px; }
+    footer p { margin: 14px 0 0; }
+
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; padding-top: 16px; text-align: center; }
+      .lede { margin-left: auto; margin-right: auto; }
+      .stores { justify-content: center; }
+      h1 { font-size: 40px; }
+      .features { grid-template-columns: 1fr; }
+      .shots { grid-template-columns: repeat(4, 70%); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; }
+      .shots img { scroll-snap-align: center; }
+    }
+    @media (max-width: 520px) {
+      .top nav a:not(:last-child) { display: none; }
+      h1 { font-size: 34px; }
+      h2 { font-size: 27px; }
+      .store { min-width: 0; width: 100%; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <a class="logo" href="/"><img src="images/icon.png" alt="" />Reprise</a>
+      <nav>
+        <a href="#features">Features</a>
+        <a href="support.html">Support</a>
+      </nav>
+    </div>
+
+    <div class="hero">
+      <div>
+        <span class="eyebrow">Progressive overload, done for you</span>
+        <h1>Your next weight, <span>worked out</span></h1>
+        <p class="lede">Reprise is a gym workout tracker that tells you what to lift next. Log your sets, hit your reps, and Reprise adds the weight. No spreadsheets, no guessing.</p>
+        <div class="stores">
+          <a class="store" href="https://play.google.com/store/apps/details?id=com.reprise.app" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 1.8c-.3.3-.5.8-.5 1.4v17.6c0 .6.2 1.1.5 1.4l.1.1 9.9-9.9v-.2L3.7 1.7l-.1.1zm13.3 13.9-3.3-3.3v-.2l3.3-3.3.1.1 3.9 2.2c1.1.6 1.1 1.7 0 2.3l-3.9 2.2h-.1zm-.1.1L13.4 12 3.6 21.8c.4.4 1 .4 1.7.1l11.5-6.1M16.8 8.2 5.3 2.1c-.7-.4-1.3-.3-1.7.1l9.8 9.8 3.4-3.8z"/></svg>
+            <span><small>GET IT ON</small><strong>Google Play</strong></span>
+          </a>
+          <a class="store" href="https://apps.apple.com/app/id6834567018" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg>
+            <span><small>Download on the</small><strong>App Store</strong></span>
+          </a>
+        </div>
+        <p class="note">Free 7-day trial with the annual plan of Reprise Pro.</p>
+      </div>
+      <div class="hero-shot">
+        <img src="images/next-weight.jpg" alt="Reprise showing the next weight for Bench Press: 100 kg for 6 reps, 2.5 kg more than last session" />
+      </div>
+    </div>
+  </div>
+
+  <section id="features">
+    <div class="wrap">
+      <h2>Train. Log. Get stronger.</h2>
+      <p class="sub">Everything a lifter needs between sets, and nothing that gets in the way.</p>
+      <div class="features">
+        <div class="feature">
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></div>
+          <h3>Automatic progression</h3>
+          <p>Hit the top of your rep range on every set and the weight goes up next time. Fall short and Reprise holds it. Works in kilograms or pounds.</p>
+        </div>
+        <div class="feature">
+          <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 10h8M8 14h5"/></svg></div>
+          <h3>Fast set logging</h3>
+          <p>Last time's weight and reps are already filled in. Tick a set, or say it out loud and Reprise logs it for you.</p>
+        </div>
+        <div class="feature">
+          <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg></div>
+          <h3>Rest timer</h3>
+          <p>A countdown starts with every set and tells you what's next, even with your phone locked.</p>
+        </div>
+        <div class="feature">
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0V4z"/><path d="M17 6h3v2a3 3 0 01-3 3M7 6H4v2a3 3 0 003 3"/></svg></div>
+          <h3>Personal records</h3>
+          <p>Every new best is spotted and celebrated at the end of your workout.</p>
+        </div>
+        <div class="feature">
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+          <h3>Progress at a glance</h3>
+          <p>Volume, workouts and the muscles you trained this week, so you can see what you skipped.</p>
+        </div>
+        <div class="feature">
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div>
+          <h3>Ready-made plans</h3>
+          <p>Start with a Full Body, Upper/Lower or Push/Pull/Legs routine with starting weights set for you, or build your own.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Meet Rep, your training partner</h2>
+      <p class="sub">Rep keeps track of every set and tells you what comes next.</p>
+      <div class="shots">
+        <img src="images/today.jpg" alt="Home screen showing today's workout, Push Day" loading="lazy" />
+        <img src="images/rest.jpg" alt="Rest timer counting down to the next set" loading="lazy" />
+        <img src="images/new-best.jpg" alt="Workout summary with five new personal records" loading="lazy" />
+        <img src="images/progress.jpg" alt="Progress screen with monthly volume and muscles trained this week" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="cta">
+        <h2>Your next session is already planned</h2>
+        <p>Download Reprise, pick a plan, and let Rep handle the numbers.</p>
+        <div class="stores">
+          <a class="store" href="https://play.google.com/store/apps/details?id=com.reprise.app" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 1.8c-.3.3-.5.8-.5 1.4v17.6c0 .6.2 1.1.5 1.4l.1.1 9.9-9.9v-.2L3.7 1.7l-.1.1zm13.3 13.9-3.3-3.3v-.2l3.3-3.3.1.1 3.9 2.2c1.1.6 1.1 1.7 0 2.3l-3.9 2.2h-.1zm-.1.1L13.4 12 3.6 21.8c.4.4 1 .4 1.7.1l11.5-6.1M16.8 8.2 5.3 2.1c-.7-.4-1.3-.3-1.7.1l9.8 9.8 3.4-3.8z"/></svg>
+            <span><small>GET IT ON</small><strong>Google Play</strong></span>
+          </a>
+          <a class="store" href="https://apps.apple.com/app/id6834567018" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg>
+            <span><small>Download on the</small><strong>App Store</strong></span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <nav>
+        <a href="support.html">Support</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms-and-conditions.html">Terms</a>
+        <a href="delete-account.html">Delete account</a>
+      </nav>
+      <p>&copy; 2026 Productivy Apps</p>
+    </div>
+  </footer>
+</body>
+</html>
